@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sepet | Only Angels</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="sepet">
+
+<h1>🛒 Sepetim</h1>
+
+<a href="index.html" class="geri-btn">
+← Alışverişe Devam Et
+</a>
+
+<div id="cart-items"></div>
+
+<div class="kupon-alani">
+
+    <input
+        id="kupon"
+        type="text"
+        placeholder="Kupon Kodu">
+
+    <button id="kupon-btn">
+        Uygula
+    </button>
+
+</div>
+
+
+<h2 class="toplam">
+Toplam:
+<span id="total">₺0</span>
+</h2>
+
+<div class="form">
+
+<h2>Sipariş Bilgileri</h2>
+
+<input id="ad" type="text" placeholder="Ad Soyad">
+
+<input id="telefon" type="tel" placeholder="Telefon">
+
+<textarea id="adres" placeholder="Teslimat Adresi"></textarea>
+
+<textarea id="not" placeholder="Sipariş Notu (İsteğe bağlı)"></textarea>
+
+<button id="siparis-btn" class="siparis-btn">
+WhatsApp ile Sipariş Ver
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let indirim = 0;
+
+const kuponBtn = document.getElementById("kupon-btn");
+const cartItems = document.getElementById("cart-items");
+const total = document.getElementById("total");
+
+
+function renderCart(){
+
+    cartItems.innerHTML = "";
+
+    let toplam = 0;
+
+    if(cart.length === 0){
+
+        cartItems.innerHTML = "<p class='bos'>Sepetiniz boş.</p>";
+        total.innerText = "₺0";
+        return;
+
+    }
+
+
+    cart.forEach((item,index)=>{
+
+        toplam += Number(item.price);
+
+
+        cartItems.innerHTML += `
+
+        <div class="urun">
+
+            <img src="${item.image}" alt="${item.name}">
+
+            <div class="bilgi">
+
+                <h2>${item.name}</h2>
+
+                <div class="fiyat">
+                ₺${Number(item.price).toLocaleString("tr-TR")}
+                </div>
+
+            </div>
+
+
+            <button class="sil" onclick="removeItem(${index})">
+                Sil
+            </button>
+
+
+        </div>
+
+        `;
+
+    });
+
+
+    let odenecek = toplam - (toplam * indirim / 100);
+
+    total.innerText = "₺" + odenecek.toLocaleString("tr-TR");
+
+}
+
+
+
+function removeItem(index){
+
+    cart.splice(index,1);
+
+    localStorage.setItem("cart",JSON.stringify(cart));
+
+    renderCart();
+
+}
+
+
+
+
+// KUPON
+
+kuponBtn.onclick = function(){
+
+    const kod = document
+    .getElementById("kupon")
+    .value
+    .toUpperCase()
+    .trim();
+
+
+    const kuponlar = JSON.parse(localStorage.getItem("kuponlar")) || [];
+
+    const bulunan = kuponlar.find(k => k.kod === kod);
+
+
+    if(bulunan){
+
+        indirim = Number(bulunan.indirim);
+
+        alert("🎉 %" + indirim + " indirim uygulandı.");
+
+    }else{
+
+        indirim = 0;
+
+        alert("❌ Geçersiz kupon.");
+
+    }
+
+
+    renderCart();
+
+};
+
+
+
+
+// WHATSAPP SİPARİŞ
+
+document.getElementById("siparis-btn")
+.addEventListener("click",function(){
+
+
+    if(cart.length === 0){
+
+        alert("Sepetiniz boş.");
+        return;
+
+    }
+
+
+    const ad = document.getElementById("ad").value.trim();
+    const telefon = document.getElementById("telefon").value.trim();
+    const adres = document.getElementById("adres").value.trim();
+    const not = document.getElementById("not").value.trim();
+
+
+
+    if(ad === "" || telefon === "" || adres === ""){
+
+        alert("Lütfen gerekli alanları doldurun.");
+        return;
+
+    }
+
+
+
+    let mesaj = "🛍️ ONLY ANGELS SİPARİŞİ\n\n";
+
+
+    cart.forEach(item=>{
+
+        mesaj += "• " + item.name +
+        " - ₺" +
+        Number(item.price)
+        .toLocaleString("tr-TR")
+        + "\n";
+
+    });
+
+
+    mesaj += "\nToplam: " + total.innerText + "\n\n";
+
+
+    mesaj += "Ad Soyad: " + ad + "\n";
+    mesaj += "Telefon: " + telefon + "\n";
+    mesaj += "Adres: " + adres + "\n";
+
+
+    if(not !== ""){
+
+        mesaj += "Not: " + not + "\n";
+
+    }
+
+
+
+    window.open(
+    "https://wa.me/905377086181?text=" 
+    + encodeURIComponent(mesaj),
+    "_blank"
+    );
+
+
+});
+
+
+
+renderCart();
+
+
+</script>

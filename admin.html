@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Only Angels | Yönetim Paneli</title>
+
+<link rel="stylesheet" href="admin.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="topbar">
+
+<div>
+
+<h1>👜 ONLY ANGELS</h1>
+
+<p>Premium Yönetim Paneli</p>
+
+</div>
+
+<div class="admin">
+
+👤 Admin
+
+</div>
+
+</header>
+
+<div class="stats">
+
+<div class="card">
+
+<h2 id="urunSayisi">0</h2>
+
+<p>📦 Ürün</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="favoriSayisi">0</h2>
+
+<p>❤️ Favori</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="siparisSayisi">0</h2>
+
+<p>🛒 Sipariş</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="toplamDeger">₺0</h2>
+
+<p>💰 Toplam Değer</p>
+
+</div>
+
+</div>
+
+<section class="urun-ekle">
+
+<h2>➕ Yeni Ürün Ekle</h2>
+
+<div class="form">
+
+<input id="isim" type="text" placeholder="Ürün Adı">
+
+<input id="fiyat" type="number" placeholder="Fiyat">
+
+<input id="stok" type="number" placeholder="Stok Adedi">
+
+<input id="resim" type="text" placeholder="Resim Yolu (resimler/canta6.jpg)">
+
+<input id="sayfa" type="text" placeholder="Detay Sayfası (canta1.html)">
+
+<textarea id="aciklama" placeholder="Ürün Açıklaması"></textarea>
+
+<button id="ekle">
+
+➕ Ürünü Ekle
+
+</button>
+
+</div>
+
+</section>
+
+<section class="urunler">
+
+<div class="baslik">
+
+    <hr>
+
+<h2>🎟️ Kupon Yönetimi</h2>
+
+<input id="kuponKod" type="text" placeholder="Kupon Kodu">
+
+<input id="kuponIndirim" type="number" placeholder="İndirim (%)">
+
+<button id="kuponEkle">
+➕ Kupon Oluştur
+</button>
+
+<div id="kuponListe"></div>
+
+<h2>📦 Ürün Listesi</h2>
+
+<input id="arama" type="text" placeholder="🔍 Ürün Ara...">
+
+</div>
+
+<div id="liste"></div>
+
+</section>
+
+</div>
+
+<script src="admin.js"></script>
+
+</body>
+
+</html>
+
+<hr>
+
+<h2>📦 Siparişler</h2>
+
+<div id="siparisListe">
+    <p>Henüz sipariş yok.</p>
+</div>
